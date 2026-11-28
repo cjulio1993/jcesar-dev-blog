@@ -1,0 +1,89 @@
+---
+title: "LocalCodePilot 1.0.0-alpha.1: tus proyectos en el centro"
+description: "La primera versión del camino hacia la 1.0 trae Proyectos como pantalla inicial, una página para cada proyecto, cuatro estados siempre con el motivo y un Iniciar que hace más por sí solo."
+pubDate: 2026-11-28
+tags: [Rust, Open Source, Developer Tools, UX]
+locale: es
+translationKey: localcodepilot-1-0-alpha-1
+series: localcodepilot
+heroImage: /og-localcodepilot-1-0-alpha-1.png
+---
+
+La alpha 10 cerró la fase alpha planificada: **Iniciar** ya levantaba el proyecto y, en Windows, preparaba la base de datos. Faltaba algo que yo mismo notaba al usar la app todos los días: encontrar el proyecto y entender qué le pasaba todavía costaba trabajo. Había demasiadas páginas, demasiadas tarjetas y demasiadas palabras para decir lo mismo.
+
+La **1.0.0-alpha.1** reorganiza toda la navegación alrededor de una idea simple: **tus proyectos en el centro**.
+
+<Callout type="info">
+Es la primera versión del camino hacia la 1.0: `1.0.0-alpha` → `1.0.0-beta` → `1.0.0`.
+</Callout>
+
+## Proyectos es la pantalla inicial
+
+Las tarjetas se convirtieron en una lista de filas, como una tabla: **Proyecto**, **Estado** (con el motivo), **Dirección** y, a la derecha, la acción del momento. Cuando el proyecto está en ejecución, la acción es **Parar** (Detener); si no, **Iniciar**, **Instalar dependências** (Instalar dependencias) o la corrección del problema.
+
+Los filtros **Com problema** (Con problema), **Rodando** (En ejecución) y **Parado** (Detenido) ayudan a encontrar lo que importa, y el orden de la lista no cambia cuando un proyecto inicia o se detiene. Parece un detalle, pero una lista que cambia de lugar con cada clic hace que hagas clic en el proyecto equivocado.
+
+## Cuatro estados, siempre con el motivo
+
+Cada proyecto está En ejecución, Detenido, Iniciando o Con problema, y el motivo aparece escrito al lado. Cuando la base de datos rechaza el acceso, la página del proyecto ofrece **Ver detalhes técnicos** (Ver detalles técnicos) y **Testar conexão de novo** (Probar la conexión de nuevo).
+
+## Una página por proyecto
+
+Haz clic en el proyecto para ver todo sobre él:
+
+- **Resumen:** el estado, el motivo y la próxima acción;
+- **Qué se ejecuta:** procesos y contenedores, con puerto y registros;
+- **Base de datos;**
+- **Registros;**
+- **Detalles técnicos:** por qué el proyecto está en ese estado, y **Exportar diagnóstico**, que guarda un archivo para pedir ayuda.
+
+El diagnóstico enmascara u omite los datos sensibles conocidos. Aun así, revisa el archivo antes de compartirlo.
+
+## Navegación más simple
+
+La barra lateral ahora tiene cuatro elementos: Proyectos, Entorno, Ayuda y Configuración. La búsqueda encuentra proyecto, servicio, puerto o contenedor.
+
+**Entorno** separa lo que LocalCodePilot controla (Docker y Podman, que se encienden ahí mismo con confirmación, y las bases de datos) de lo que solo encontró en el equipo (otros contenedores y los lenguajes instalados). Así queda claro dónde la app actúa y dónde solo muestra.
+
+## Iniciar hace más por sí solo
+
+- Si Docker o Podman están detenidos, **Iniciar** ofrece encenderlos, con confirmación.
+- En proyectos Laravel, ejecuta las migraciones pendientes después de tu confirmación.
+- Compila y ejecuta proyectos C/C++ con CMake, Meson o Visual Studio.
+- Ejecuta Perl, Lua, R y Julia desde el archivo de entrada.
+- En Windows, ofrece instalar el compilador C/C++ cuando falta.
+
+## Más seguro y más accesible
+
+- La copia del `.env` hecha por **Usar outra porta** (Usar otro puerto) quedaba en la carpeta del proyecto y podía terminar en Git con la contraseña. Ahora queda en la carpeta de datos de LocalCodePilot.
+- Un archivo de configuración ilegible ya no borra tus favoritos, historial y comandos: la app restaura la última copia válida y avisa.
+- Más contraste en los botones azules, botones de la lista que dicen el nombre del proyecto al lector de pantalla, foco de teclado visible y una lista que se adapta a la ventana estrecha y al zoom.
+
+## Descargar
+
+La [release 1.0.0-alpha.1](https://github.com/cjulio1993/LocalCodePilot/releases/tag/v1.0.0-alpha.1) tiene el instalador para Windows (`LocalCodePilotSetup-1.0.0-alpha.1-windows-x64.exe`), el ZIP portátil, el DMG universal experimental para macOS y `SHA256SUMS.txt`, con la firma `SHA256SUMS.txt.sig`.
+
+- **Si usas la alpha 10:** la app avisa la nueva versión; usa **Atualizar agora** (Actualizar ahora). Tus proyectos, favoritos y configuración se mantienen.
+- **Si usas una versión más antigua:** descarga el instalador o el ZIP.
+
+**Antes de abrirlo, verifica el archivo.** Los archivos de esta versión no tienen firma de código. Compara el SHA-256 del archivo descargado con el publicado en `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\NOMBRE-DEL-ARCHIVO'
+```
+
+Ábrelo solo si coinciden. Si aparece "Windows protegió tu PC", haz clic en **Más información** y luego en **Ejecutar de todas formas**.
+
+## Limitaciones honestas
+
+- **macOS:** experimental. Esta versión no se probó en un Mac real; el DMG pasó las pruebas automáticas y la verificación del paquete en CI.
+- **Bases de datos:** la app no crea tablas más allá de las migraciones de Laravel. Los proyectos configurados solo por `DATABASE_URL` o por archivos de Spring, Django y .NET todavía no se reconocen. SQL Server se prepara solo en contenedor, en equipos x64.
+- **Contenedores:** la app no instala Docker ni Podman.
+- **Linux:** solo pruebas automáticas; no hay paquete.
+- **Actualización desde la app:** sigue siendo experimental.
+
+## Próximos pasos
+
+El próximo paso es ver a personas usando la app con proyectos reales y corregir lo que les estorbe. Después viene la beta. Todavía no hay fecha.
+
+El código, la documentación y las instrucciones para contribuir están en el [repositorio de LocalCodePilot](https://github.com/cjulio1993/LocalCodePilot).
