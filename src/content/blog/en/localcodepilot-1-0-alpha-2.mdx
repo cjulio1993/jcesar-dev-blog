@@ -1,0 +1,34 @@
+---
+title: "LocalCodePilot 1.0.0-alpha.2: database connection settings in the app and search in sight"
+description: "Edit the connection settings your project uses without opening an editor, find Projects search more easily, and see what needs attention."
+pubDate: 2026-12-09
+tags: [Rust, Open Source, Developer Tools, UX]
+locale: en
+translationKey: localcodepilot-1-0-alpha-2
+series: localcodepilot
+heroImage: /og-localcodepilot-1-0-alpha-2.png
+---
+
+Projects search was already there in the previous version, but I missed it myself: without focus, the field had no border or search icon and was easy to overlook. **1.0.0-alpha.2** makes search visible and improves another common task: fixing a project's database connection settings without opening an editor.
+
+## Connection settings on the project page
+
+In **Banco de dados** (Database), you can change the **Nome do banco** (database name), **Usuário** (user), and **Nova senha** (new password) your project uses. Before confirmation, the app shows which file and keys it will change. It then tests the connection again and shows the result.
+
+It changes only the values you enter in `.env`, `.env.local`, or `wp-config.php`. **It does not create a database or user on the server.** The password is never displayed or written to a Git-tracked file. If the file has not changed since the edit, **Desfazer a alteração** (Undo the change) restores the previous values.
+
+Values supplied by variables, defined twice, or placed inside conditions in `wp-config.php` still need manual editing. Projects configured only through `DATABASE_URL` or Spring, Django, and .NET files are not yet recognized by this flow.
+
+## Easier to find and investigate
+
+**Projetos** (Projects) search now has an icon and a visible border. **Ctrl+F** — **Cmd+F** on Mac — focuses the field; **Esc** clears the search.
+
+**Ambiente** (Environment) now summarizes engine status and databases needing attention, grouping connections with problems, unchecked connections, and other databases. When running projects prevent adding or updating a folder, the notice names them and offers **Ver** (View). A project with a problem also links to the relevant part of **Ajuda** (Help).
+
+We also fixed when **Parar o banco de dados** (Stop the database) is offered: it appears only when no project using that database is running.
+
+## How to update
+
+If you use **1.0.0-alpha.1**, choose **Atualizar agora** (Update now) in the app. For a fresh installation on Windows 10/11 x64, download `LocalCodePilotSetup-1.0.0-alpha.2-windows-x64.exe` from the [1.0.0-alpha.2 release](https://github.com/cjulio1993/LocalCodePilot/releases/tag/v1.0.0-alpha.2) and compare the file's SHA-256 with `SHA256SUMS.txt` before opening it. The files are not code-signed; follow the verification and installation instructions in the release notes.
+
+The universal macOS DMG remains **experimental**. This version has not been tested on a real Mac. In-app updating is also experimental. See the other limitations and the full change list in the [release notes](https://github.com/cjulio1993/LocalCodePilot/releases/tag/v1.0.0-alpha.2).

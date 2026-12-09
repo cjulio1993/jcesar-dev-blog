@@ -1,0 +1,34 @@
+---
+title: "LocalCodePilot 1.0.0-alpha.2: conexão do banco pelo app e busca à vista"
+description: "Altere os dados de conexão usados pelo projeto sem abrir o editor, encontre a busca de Projetos e veja com mais clareza o que precisa de atenção."
+pubDate: 2026-12-09
+tags: [Rust, Open Source, Developer Tools, UX]
+locale: pt-br
+translationKey: localcodepilot-1-0-alpha-2
+series: localcodepilot
+heroImage: /og-localcodepilot-1-0-alpha-2.png
+---
+
+A busca de Projetos já existia na versão anterior, mas eu mesmo senti falta dela: sem foco, o campo não tinha borda nem lupa e passava despercebido. A **1.0.0-alpha.2** deixa a busca à vista e melhora outro trabalho comum: corrigir os dados de conexão do banco sem abrir o editor.
+
+## Dados de conexão na página do projeto
+
+Em **Banco de dados**, você pode alterar **Nome do banco**, **Usuário** e **Nova senha** usados pelo projeto. O app mostra qual arquivo e quais chaves serão alterados antes de pedir confirmação. Depois, testa a conexão de novo e mostra o resultado.
+
+Ele altera somente os dados informados em `.env`, `.env.local` ou `wp-config.php`. **Não cria o banco nem o usuário no servidor.** A senha não aparece na tela e não é gravada em arquivo rastreado pelo Git. Se o arquivo continuar como estava depois da alteração, **Desfazer a alteração** recupera os dados anteriores.
+
+Valores vindos de variáveis, definidos duas vezes ou dentro de condições no `wp-config.php` ainda exigem edição manual. Projetos configurados só por `DATABASE_URL` ou por arquivos de Spring, Django e .NET ainda não são reconhecidos nesse fluxo.
+
+## Mais fácil de encontrar e investigar
+
+A busca de **Projetos** agora tem lupa e borda visível. **Ctrl+F** — ou **Cmd+F** no Mac — leva ao campo; **Esc** limpa a busca.
+
+**Ambiente** ganhou um resumo dos motores e dos bancos que precisam de atenção, com grupos para conexões com problema, não verificadas e outros bancos. Quando uma pasta não pode ser adicionada ou atualizada porque há projetos rodando, o aviso diz quais são e oferece **Ver**. A página de um projeto com problema também leva ao trecho correspondente da **Ajuda**.
+
+Corrigimos ainda a oferta de **Parar o banco de dados**: ela só aparece quando nenhum projeto que usa aquele banco está rodando.
+
+## Como atualizar
+
+Se você usa a **1.0.0-alpha.1**, escolha **Atualizar agora** no app. Para instalar do zero no Windows 10/11 x64, baixe `LocalCodePilotSetup-1.0.0-alpha.2-windows-x64.exe` na [release 1.0.0-alpha.2](https://github.com/cjulio1993/LocalCodePilot/releases/tag/v1.0.0-alpha.2) e compare o SHA-256 do arquivo com o publicado em `SHA256SUMS.txt` antes de abri-lo. Os arquivos não têm assinatura de código; siga as instruções de verificação e instalação nas notas.
+
+O DMG universal para macOS continua **experimental**. Esta versão não foi testada num Mac real. A atualização pelo app também continua experimental. Veja as demais limitações e a lista completa de mudanças nas [notas da versão](https://github.com/cjulio1993/LocalCodePilot/releases/tag/v1.0.0-alpha.2).
