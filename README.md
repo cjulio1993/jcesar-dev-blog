@@ -1,6 +1,6 @@
 # Julio Cesar — Portfolio & Blog
 
-Personal website at [jcesar.dev.br](https://jcesar.dev.br), combining a software engineering portfolio with a multilingual technical blog.
+Personal website at [jcesar.dev.br](https://www.jcesar.dev.br), combining a software engineering portfolio with a multilingual technical blog.
 
 ## Highlights
 
