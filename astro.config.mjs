@@ -3,7 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://jcesar.dev.br',
+  site: 'https://www.jcesar.dev.br',
   output: 'static',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],

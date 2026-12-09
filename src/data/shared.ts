@@ -1,6 +1,6 @@
 import type { ProjectBase, Technology } from './types';
 
-export const SITE_URL = 'https://jcesar.dev.br';
+export const SITE_URL = 'https://www.jcesar.dev.br';
 
 export const socialLinks = {
   github: 'https://github.com/cjulio1993',
